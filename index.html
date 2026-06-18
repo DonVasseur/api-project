@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Techeti | Tech Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+    <header class="header">
+        <div class="logo" onclick="switchView('home-view')">TECHETI<span class="blink">_</span></div>
+        
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="SEARCH DATABASE FOR PRODUCTS..." />
+            <button id="searchBtn">SEARCH</button>
+        </div>
+
+        <nav class="nav">
+            <button class="nav-link active" id="nav-home" onclick="switchView('home-view')">HOME</button>
+            <button class="nav-link" id="nav-cart" onclick="switchView('cart-view')">CART</button>
+            <button class="nav-link" id="nav-orders" onclick="switchView('orders-view')">ORDERS</button>
+            <button class="nav-link special-neon" id="nav-admin" onclick="switchView('admin-view')">ADMIN_PANEL</button>
+        
+            <span style="border-left: 1px solid rgba(0, 243, 255, 0.3); margin: 0 5px;"></span>
+            <button class="nav-link" id="nav-auth" onclick="switchView('auth-view')">LOGIN</button>
+            <button class="nav-link hidden" id="nav-logout" onclick="logout()" style="color: #ff0077;">LOG OUT</button>
+        </nav>
+    </header>
+    
+    <main>
+        <section id="home-view" class="view-section active">
+            <h2 class="section-title">AVAILABLE PRODUCTS</h2>
+            <div id="output" class="product-grid">
+                <div class="system-message">Initializing secure database connection...</div>
+            </div>
+        </section>
+
+        <section id="auth-view" class="view-section hidden">
+            <h2 class="section-title">SETTINGS</h2>
+            
+            <div class="admin-grid">
+                <div class="admin-card">
+                    <h3>LOGIN</h3>
+                    <form id="loginForm" onsubmit="loginUser(event)">
+                        <div class="form-group">
+                            <label>IDENTIFIER</label>
+                            <input type="text" id="loginId" required />
+                        </div>
+                        <div class="form-group">
+                            <label>SECURITY KEY</label>
+                            <input type="password" id="loginPassword" required />
+                        </div>
+                        <button type="submit" class="admin-btn">LOG IN</button>
+                    </form>
+                </div>
+
+                <div class="admin-card" style="border-color: rgba(255, 0, 119, 0.3);">
+                    <h3 style="color: #ff0077;">CREATE NEW IDENTITY</h3>
+                    <form id="registerForm" onsubmit="registerUser(event)">
+                        <div class="form-group">
+                            <label>NEW IDENTIFIER</label>
+                            <input type="text" id="regId" required />
+                        </div>
+                        <div class="form-group">
+                            <label>NEW SECURITY KEY</label>
+                            <input type="password" id="regPassword" required />
+                        </div>
+                        <button type="submit" class="admin-btn" style="border-color: #ff0077; color: #ff0077;">REGISTER</button>
+                    </form>
+                </div>
+
+                <div class="admin-card" style="border-color: #e2a100;">
+                    <h3 style="color: #e2a100;">RECOVERY PROTOCOLS</h3>
+                    <form id="forgotPasswordForm" onsubmit="handleForgotPassword(event)" style="margin-bottom: 15px;">
+                        <input type="email" id="forgotEmail" required placeholder="target@domain.com" style="margin-bottom: 5px; width: 100%; padding: 8px;" />
+                        <button type="submit" class="admin-btn" style="border-color: #e2a100; color: #e2a100; width: 100%;">SEND RESET TOKEN</button>
+                    </form>
+                    <hr style="border: 0; border-top: 1px solid rgba(226, 161, 0, 0.2); margin: 15px 0;">
+                    <form id="resetPasswordForm" onsubmit="handleResetPassword(event)">
+                        <input type="text" id="resetToken" required placeholder="Paste Token..." style="margin-bottom: 5px; width: 100%; padding: 8px;" />
+                        <input type="password" id="resetNewPassword" required placeholder="New Password..." style="margin-bottom: 5px; width: 100%; padding: 8px;" />
+                        <button type="submit" class="admin-btn" style="border-color: #e2a100; color: #e2a100; width: 100%;">COMMIT RESET</button>
+                    </form>
+                </div>
+
+                <div class="admin-card">
+                    <h3>AMEND PROFILE (REQUIRES LOGIN)</h3>
+                    <form id="updateProfileForm" onsubmit="handleUpdateProfile(event)">
+                        <div class="form-group">
+                            <label>NEW USERNAME</label>
+                            <input type="text" id="updateUsername" required />
+                        </div>
+                        <div class="form-group">
+                            <label>NEW EMAIL</label>
+                            <input type="email" id="updateEmail" required />
+                        </div>
+                        <div class="form-group">
+                            <label>NEW PASSWORD (OPTIONAL)</label>
+                            <input type="password" id="updatePassword" />
+                        </div>
+                        <button type="submit" class="admin-btn" style="margin-bottom: 15px;">UPDATE PROFILE</button>
+                        <button type="button" class="admin-btn" onclick="handleDeleteAccount()" style="background: rgba(255, 0, 119, 0.1); border-color: #ff0077; color: #ff0077; width: 100%;">PURGE ACCOUNT</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section id="cart-view" class="view-section hidden">
+            <h2 class="section-title">CART_</h2>
+            <div id="cart-output" class="list">
+                </div>
+            <div class="cart-summary">
+                <div class="total-box">SYSTEM TOTAL: <span id="cart-total">$0.00</span></div>
+                <button class="checkout-btn" onclick="checkoutCart()">FINALIZE TRANSACTION</button>
+            </div>
+        </section>
+
+        <section id="orders-view" class="view-section hidden">
+            <h2 class="section-title">ARCHIVED ORDERS_</h2>
+            <div id="orders-output" class="list"></div>
+            <div class="admin-card" style="margin-top: 20px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(0, 243, 255, 0.2); padding-bottom: 10px; margin-bottom: 15px;">
+                    <h3 style="border: none; margin: 0; padding: 0;">ORDERS</h3>
+                    <button class="admin-btn" style="padding: 5px 15px;" onclick="loadAdminOrders()">REFRESH ORDERS</button>
+                </div>
+                
+                <div id="admin-orders-list">
+                    <div class="system-message">AWAITING COMMAND...</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="admin-view" class="view-section hidden">
+            <h2 class="section-title">INVENTORY MANAGEMENT_</h2>
+            
+            <div class="admin-grid">
+                <div class="admin-card">
+                    <h3>CREATE NEW CATEGORY</h3>
+                    <form id="categoryForm" onsubmit="createCategory(event)">
+                        <div class="form-group">
+                            <label>CATEGORY NAME</label>
+                            <input type="text" id="catName" required placeholder="e.g., Laptops" />
+                        </div>
+                        <button type="submit" class="admin-btn">CREATE CATEGORY</button>
+                    </form>
+                </div>
+
+                <div class="admin-card">
+                    <h3>CREATE NEW PRODUCT</h3>
+                    <form id="productForm" onsubmit="createProduct(event)">
+                        <div class="form-group">
+                            <label>PRODUCT NAME</label>
+                            <input type="text" id="prodName" required placeholder="e.g., POCO X3 420" />
+                        </div>
+                        <div class="form-group">
+                            <label>PRICE ($ USD)</label>
+                            <input type="number" step="0.01" id="prodPrice" required placeholder="e.g., 1299.99" />
+                        </div>
+                        <div class="form-group">
+                            <label>CATEGORY ID LINK</label>
+                            <input type="number" id="prodCatId" required placeholder="e.g., 1" />
+                        </div>
+                        <div class="form-group">
+                            <label>PRODUCT DESCRIPTION</label>
+                            <textarea id="prodDescription" required placeholder="Enter hardware specification details here..." rows="4" style="background:#040814; border: 1px solid rgba(0, 243, 255, 0.3); padding:12px; color:#fff; font-family:'Rajdhani', sans-serif; font-size:1.1rem; resize:none; outline:none;"></textarea>
+                        </div>
+                        <button type="submit" class="admin-btn">ADD TO STOCK</button>
+                    </form>
+                </div>
+            </div>
+            <div class="admin-dual-board" style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; margin-top: 2rem;">
+                
+                <div class="management-board">
+                    <div class="board-headers">
+                        <span class="hdr-info">PRODUCT DETAILS</span>
+                        <span class="hdr-price">PRICE</span>
+                        <span class="hdr-actions">OPTIONS</span>
+                    </div>
+                    <div id="admin-products-list" class="management-list"></div>
+                </div>
+
+                <div class="management-board">
+                    <div class="board-headers">
+                        <span class="hdr-info">ID & CATEGORY NODE</span>
+                        <span class="hdr-actions">OPTIONS</span>
+                    </div>
+                    <div id="admin-categories-list" class="management-list"></div>
+                </div>
+            </div>
+
+            <div id="edit-modal" class="modal-overlay hidden">
+                <div class="modal-box">
+                    <div class="modal-header">
+                        <h3>EDIT PRODUCT SPECIFICATIONS</h3>
+                        <button class="close-modal-btn" onclick="closeEditModal()">[ X ]</button>
+                    </div>
+                    <form id="editProductForm" onsubmit="handleEditFormSubmit(event)">
+                        <input type="hidden" id="edit-prod-id">
+                        <div class="form-group">
+                            <label for="edit-prod-name">ITEM NAME_</label>
+                            <input type="text" id="edit-prod-name" required autocomplete="off">
+                        </div>
+                        <div class="form-group-row">
+                            <div class="form-group">
+                                <label for="edit-prod-price">PRICE ($)</label>
+                                <input type="number" id="edit-prod-price" step="0.01" min="0" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="edit-prod-cat">CATEGORY ID Link</label>
+                                <input type="number" id="edit-prod-cat" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-prod-img">IMAGE URL</label>
+                            <input type="url" id="edit-prod-img">
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-prod-desc">DESCRIPTION</label>
+                            <textarea id="edit-prod-desc" rows="5" required></textarea>
+                        </div>
+                        <div class="modal-actions">
+                            <button type="button" class="cancel-btn" onclick="closeEditModal()">ABORT</button>
+                            <button type="submit" class="commit-btn">COMMIT UPDATE</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div id="edit-category-modal" class="modal-overlay hidden">
+                <div class="modal-box" style="max-width: 450px; border-color: #ff0077;">
+                    <div class="modal-header" style="border-bottom-color: rgba(255, 0, 119, 0.3);">
+                        <h3 style="color: #ff0077;">AMEND CATEGORY NODE</h3>
+                        <button class="close-modal-btn" onclick="closeCategoryModal()">[ X ]</button>
+                    </div>
+                    <form id="editCategoryForm" onsubmit="handleCategoryEditFormSubmit(event)">
+                        <input type="hidden" id="edit-cat-id">
+                        <div class="form-group">
+                            <label for="edit-cat-name" style="color: #ff0077;">UPDATED CATEGORY NAME_</label>
+                            <input type="text" id="edit-cat-name" required autocomplete="off">
+                        </div>
+                        <div class="modal-actions">
+                            <button type="button" class="cancel-btn" onclick="closeCategoryModal()">ABORT</button>
+                            <button type="submit" class="commit-btn" style="background: #ff0077; border-color: #ff0077;">SAVE CHANGES</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

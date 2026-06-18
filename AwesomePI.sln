@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36327.8 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AwesomePI", "AwesomePI.csproj", "{CB11433C-D766-42F4-8B76-50A4AA0EE6E5}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{CB11433C-D766-42F4-8B76-50A4AA0EE6E5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CB11433C-D766-42F4-8B76-50A4AA0EE6E5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CB11433C-D766-42F4-8B76-50A4AA0EE6E5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CB11433C-D766-42F4-8B76-50A4AA0EE6E5}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {B536585C-FB78-49F2-B346-A6CC49235AF7}
+	EndGlobalSection
+EndGlobal
